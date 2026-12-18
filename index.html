@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SubnetCanvas · IPv4 子网规划器</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="planner.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+  <div class="brand">
+    <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#15362f"/><path d="M8 8h20v8H8z" fill="#92e9b9"/><path d="M8 19h9v9H8zM20 19h8v9h-8z" fill="#fff"/></svg>
+    SubnetCanvas
+  </div>
+  <div class="tools"><button id="reset">恢复示例</button><button id="save" class="primary">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 CSV</button></div>
+</nav></header>
+<main>
+<div class="intro"><div><h1>IPv4 子网规划器</h1><p>输入各区域的主机数，按需划分地址空间。</p></div><span class="tag">VLSM &nbsp; / &nbsp; 本地计算</span></div>
+<div class="workspace">
+<section class="panel form">
+<h2>规划需求</h2>
+<label for="base">起始网段 <small>CIDR</small></label>
+<input id="base" spellcheck="false" autocomplete="off" maxlength="20">
+<div class="row labels"><span>子网名称</span><span>所需主机数</span></div>
+<div id="rows"></div>
+<button id="add">＋ 添加子网</button>
+<p class="hint">主机数需包含网关。每个子网另留 2 个地址，分别用作网络地址和广播地址。</p>
+</section>
+<section class="panel visual">
+<div id="warning" role="alert" hidden></div>
+<div id="diagram">
+<div class="bar"><h2>地址分布</h2><code id="range"></code></div>
+<div id="stats" aria-live="polite"></div>
+<div id="grid" aria-hidden="true"></div>
+<div class="axis"><span id="start"></span><span id="end"></span></div>
+<div id="legend"></div>
+<p id="selection"></p>
+</div>
+</section>
+</div>
+<section class="panel results" id="results">
+<div class="bar"><h2>子网明细</h2><button id="copy">复制表格</button></div>
+<div class="scroll"><table>
+<thead><tr><th>子网</th><th>需求 / 容量</th><th>网络地址</th><th>子网掩码</th><th>可用地址范围</th><th>广播地址</th></tr></thead>
+<tbody id="list"></tbody>
+</table></div>
+<details><summary>为什么这样划分？</summary><div id="explain"></div></details>
+</section>
+<footer>SubnetCanvas &nbsp;·&nbsp; IPv4 LAN <span>所有计算均在浏览器中完成</span></footer>
+<div id="toast" role="status"></div>
+<dialog id="fallback"><form method="dialog"><h2>手动复制表格</h2><textarea aria-label="表格内容" readonly></textarea><button>关闭</button></form></dialog>
+</main>
+</body>
+</html>
