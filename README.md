@@ -1,5 +1,7 @@
 # SubnetCanvas
 
+[在线体验 · Live demo](https://sayless-4.github.io/SubnetCanvas/) · [下载源码 ZIP](https://github.com/sayless-4/SubnetCanvas/archive/refs/heads/main.zip)
+
 给网络实验课用的离线 IPv4 子网规划器。输入一个网段和各组的主机需求，浏览器会按 VLSM 规则分配地址，并列出掩码、可用地址范围和广播地址。
 
 An offline IPv4 subnet planner for networking labs. Open `index.html` in a browser. No server, build step or account is required. The interface is in Simplified Chinese.
@@ -34,4 +36,4 @@ An offline IPv4 subnet planner for networking labs. Open `index.html` in a brows
 
 `planner.js` 负责地址计算和导出，`app.js` 处理交互，`style.css` 负责布局。使用 Node.js 22 或以上版本可运行内置测试。在项目根目录执行 `node --test planner.test.js`。日常使用网页无需安装 Node.js。
 
-代码经 AI 辅助编写。用于课程作业时，请按课程要求披露辅助工具的使用情况。
+代码和测试使用了 AI 编程助手。
